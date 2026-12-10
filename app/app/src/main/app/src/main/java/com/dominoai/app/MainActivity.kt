@@ -3,6 +3,7 @@ package com.dominoai.app
 
 import android.app.Activity
 import android.os.Bundle
+import android.content.Intent
 import android.graphics.Color
 import android.view.Gravity
 import android.widget.*
@@ -43,15 +44,21 @@ class MainActivity : Activity() {
         layout.addView(subtitle)
 
         addMenuButton(layout, "PLAY VS AI") {
-            showMessage("Mode Bot segera hadir!")
+            Toast.makeText(
+                this, "Mode Bot sedang dikembangkan",
+                Toast.LENGTH_SHORT
+            ).show()
         }
 
         addMenuButton(layout, "AI ADVISOR") {
-            showMessage("Mode Advisor segera hadir!")
+            startActivity(Intent(this, AdvisorActivity::class.java))
         }
 
         addMenuButton(layout, "PENGATURAN") {
-            showMessage("Pengaturan Domino AI")
+            Toast.makeText(
+                this, "Pengaturan segera hadir",
+                Toast.LENGTH_SHORT
+            ).show()
         }
 
         setContentView(layout)
@@ -71,14 +78,9 @@ class MainActivity : Activity() {
         }
 
         val params = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            60
+            LinearLayout.LayoutParams.MATCH_PARENT, 60
         )
         params.setMargins(0, 18, 0, 0)
         layout.addView(button, params)
-    }
-
-    private fun showMessage(message: String) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 }
